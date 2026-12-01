@@ -1,9 +1,12 @@
 import mongoose from "mongoose";
 
 const categoriesMigration = {
+  
   name: {
     type: String,
     required: [true, "Category name is required"],
+    min: [2, "Category name must be at least 2 characters"],
+    max: [50, "Category name cannot exceed 50 characters"],
   },
 
   slug: {
@@ -19,7 +22,7 @@ const categoriesMigration = {
 
   parentId: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: "Category",
+    ref: "categories",
     default: null,
   },
 

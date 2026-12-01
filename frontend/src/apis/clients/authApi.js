@@ -21,7 +21,7 @@ const loginApi = (email = "", password = "") => {
   return instance.post(URL_API, data);
 };
 
-const authUserAPI = () => {
+const authUserApi = () => {
   const URL_API = "auth/me";
 
   return instance.get(URL_API);
@@ -45,7 +45,7 @@ const refreshTokenApi = (refreshToken = "") => {
 export {
   registerApi,
   loginApi,
-  authUserAPI,
+  authUserApi,
   logoutApi,
   refreshTokenApi,
 };
