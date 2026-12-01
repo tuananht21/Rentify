@@ -9,6 +9,11 @@ import GuestRouter from "./GuestRouter";
 import ProtectedLayout from "../components/layouts/protected/ProtectedLayout";
 import Contact from "../pages/guest/Contact";
 import About from "../pages/guest/About";
+import Forbidden from "../pages/guest/Forbidden";
+import NotFound from "../pages/guest/NotFound";
+import PrivateRouter from "./PrivateRouter";
+import PrivateLayout from "../components/layouts/private/PrivateLayout";
+import DashboardAdmin from "../pages/private/DashboardAdmin";
 
 const router = createBrowserRouter([
   {
@@ -51,13 +56,31 @@ const router = createBrowserRouter([
     children: [
       {
         element: <ProtectedLayout />,
+        children: [{}],
+      },
+    ],
+  },
+  {
+    element: <PrivateRouter />,
+    children: [
+      {
+        element: <PrivateLayout />,
         children: [
           {
-
-          }
+            path: "/admin/dashboard",
+            element: <DashboardAdmin />,
+          },
         ],
       },
     ],
+  },
+  {
+    path: "/forbiden",
+    element: <Forbidden />,
+  },
+  {
+    path: "*",
+    element: <NotFound />,
   },
 ]);
 

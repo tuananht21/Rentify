@@ -37,13 +37,15 @@ const Login = () => {
               name: data.user.userName,
               email: data.user.email,
               avatar: data.user.avatar,
-            }),
+            })
           );
 
           setInfo(data.user);
+
           if (data.user.role) {
             navigation("/");
           }
+
           handleShowToast(res.message, "success");
           formik.resetForm();
         } else {
@@ -51,10 +53,7 @@ const Login = () => {
         }
       } catch (error) {
         console.error(error);
-        handleShowToast(
-          error.response?.data?.message || error.message,
-          "error",
-        );
+        handleShowToast(error.response?.data?.message || error.message,"error");
       } finally {
         setIsLoading(false);
       }
@@ -63,27 +62,25 @@ const Login = () => {
 
   return (
     <MainContainer>
-      <div className="flex min-h-screen items-center justify-center bg-base-200 px-4 py-8">
-        <form
-          onSubmit={formik.handleSubmit}
-          className="w-full max-w-[400px] rounded-2xl border border-base-300 bg-base-100 p-6 shadow-sm sm:p-8"
-        >
-          <div className="mb-7 text-center">
+      <div className="flex items-center justify-center bg-rent-surface px-4 py-12">
+        <form onSubmit={formik.handleSubmit}
+          className="w-full max-w-md">
+          <div className="mb-8 text-center">
             <h1 className="text-2xl font-bold text-rent-text">
               Chào mừng trở lại!
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-rent-text-secondary">
+            <p className="mt-2 text-sm text-rent-text-secondary">
               Đăng nhập để tiếp tục sử dụng hệ thống Rent
             </p>
           </div>
 
-          <div className="mt-4">
+          <div className="mt-5">
             <label
               htmlFor="email"
-              className="mb-2 block text-sm font-semibold text-rent-text"
-            >
+              className="mb-2 block text-sm font-medium text-rent-text">
               Email
             </label>
+
             <input
               id="email"
               type="email"
@@ -92,11 +89,11 @@ const Login = () => {
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
               value={formik.values.email}
-              className="w-full rounded-lg border border-rent-border bg-base-100 px-4 py-3 text-sm
-              text-rent-text outline-none transition focus:border-rent-primary focus:ring-2 focus:ring-rent-primary/10"
+              className="w-full rounded-md border border-rent-border bg-transparent px-3 py-2.5 text-sm text-rent-text outline-none transition focus:border-rent-primary focus:ring-1 focus:ring-rent-primary"
             />
+
             {formik.errors.email && formik.touched.email && (
-              <p className="mt-1.5 text-sm text-rent-error">
+              <p className="mt-1 text-xs text-rent-error">
                 {formik.errors.email}
               </p>
             )}
@@ -104,19 +101,18 @@ const Login = () => {
 
           <div className="mt-5">
             <div className="mb-2 flex items-center justify-between">
-              <label
-                htmlFor="password"
-                className="text-sm font-semibold text-rent-text"
-              >
+              <label htmlFor="password"
+                className="text-sm font-medium text-rent-text">
                 Mật khẩu
               </label>
+
               <Link
                 to="/forgot-password"
-                className="text-sm font-medium text-rent-primary hover:underline"
-              >
+                className="text-xs text-rent-primary hover:underline">
                 Quên mật khẩu?
               </Link>
             </div>
+
             <input
               id="password"
               type="password"
@@ -125,11 +121,11 @@ const Login = () => {
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
               value={formik.values.password}
-              className="w-full rounded-lg border border-rent-border
-              bg-base-100 px-4 py-3 text-sm text-rent-text outline-none transition focus:border-rent-primary focus:ring-2 focus:ring-rent-primary/10"
+              className="w-full rounded-md border border-rent-border bg-transparent px-3 py-2.5 text-sm text-rent-text outline-none transition focus:border-rent-primary focus:ring-1 focus:ring-rent-primary"
             />
+
             {formik.errors.password && formik.touched.password && (
-              <p className="mt-1.5 text-sm text-rent-error">
+              <p className="mt-1 text-xs text-rent-error">
                 {formik.errors.password}
               </p>
             )}
@@ -138,9 +134,7 @@ const Login = () => {
           <button
             type="submit"
             disabled={isLoading}
-            className="mt-6 w-full rounded-lg bg-rent-primary py-3 text-sm font-semibold
-          text-white transition hover:bg-rent-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
-          >
+            className="mt-6 w-full rounded-md bg-rent-primary py-2.5 text-sm font-semibold text-white transition hover:bg-rent-primary-hover disabled:cursor-not-allowed disabled:opacity-60">
             {isLoading ? "Đang đăng nhập..." : "Đăng nhập"}
           </button>
 
@@ -148,8 +142,7 @@ const Login = () => {
             Bạn chưa có tài khoản?
             <Link
               to="/register"
-              className="ml-1 font-semibold text-rent-primary hover:underline"
-            >
+              className="ml-1 font-semibold text-rent-primary hover:underline">
               Đăng ký ngay
             </Link>
           </div>
@@ -159,4 +152,4 @@ const Login = () => {
   );
 };
 
-export default Login;
+export default Login
