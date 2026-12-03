@@ -59,7 +59,6 @@
 @layer components {
   .navbar {
     position: relative;
-    z-index: 40;
     width: 100%;
     border-bottom: 1px solid var(--color-rent-border);
     background-color: var(--color-rent-surface);
@@ -132,7 +131,9 @@
     width: 220px;
     padding-top: 20px;
     opacity: 0;
-    transition: opacity 0.2s, visibility 0.2s;
+    transition:
+      opacity 0.2s,
+      visibility 0.2s;
   }
 
   .navbar-dropdown:hover .navbar-dropdown-menu {
@@ -144,7 +145,7 @@
     overflow: hidden;
     padding: 8px 0;
     border: 1px solid var(--color-rent-border);
-    border-radius: 12px;
+    border-radius: 6px;
     background-color: var(--color-rent-surface);
     box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%);
   }
@@ -155,7 +156,7 @@
     color: var(--color-rent-text);
     font-size: 16px;
     font-weight: 500;
-    transition:background-color 0.2s,color 0.2s;
+    transition: background-color 0.2s, color 0.2s;
   }
 
   .navbar-dropdown-item:hover {
@@ -169,7 +170,7 @@
     align-items: center;
     gap: 8px;
     padding: 8px 12px;
-    border-radius: 8px;
+    border-radius: 6px;
     background-color: var(--color-rent-primary);
     color: var(--color-rent-white);
     font-size: 14px;
@@ -188,7 +189,7 @@
     gap: 8px;
     padding: 8px 12px;
     border: 1px solid var(--color-rent-border);
-    border-radius: 8px;
+    border-radius: 6px;
     color: var(--color-rent-text-secondary);
     font-size: 14px;
     font-weight: 600;
@@ -216,6 +217,88 @@
     }
   }
 
+  /* Mobile navbar */
+  .navbar-mobile-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-rent-text);
+    cursor: pointer;
+  }
+
+  .navbar-mobile-toggle:hover {
+    background-color: var(--color-rent-background);
+  }
+
+  .navbar-mobile-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 16px;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 240px;
+    padding: 10px;
+    border: 1px solid var(--color-rent-border);
+    border-radius: 10px;
+    background-color: var(--color-rent-surface);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+  }
+
+  .navbar-mobile-menu > a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 6px;
+    color: var(--color-rent-text);
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .navbar-mobile-menu > a:hover {
+    color: var(--color-rent-primary);
+    background-color: var(--color-rent-background);
+  }
+
+  .navbar-mobile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-rent-border);
+  }
+
+  .navbar-mobile-actions > a {
+    justify-content: center;
+  }
+
+  .navbar-mobile-menu .navbar-post {
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  @media (min-width: 768px) {
+    .navbar-mobile-toggle,
+    .navbar-mobile-menu {
+      display: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .navbar-container {
+      justify-content: flex-start;
+      gap: 12px;
+    }
+  }
+
   .footer {
     background-color: #111c2e;
     border-top: 1px solid #263449;
@@ -235,32 +318,15 @@
   }
 
   .footer-logo {
-    @apply mb-5 flex w-fit items-center gap-2.5;
+    @apply mb-5 flex w-fit items-center gap-2;
   }
 
   .footer-description {
     @apply max-w-sm text-sm leading-7 text-slate-400;
   }
 
-  .footer-subtitle {
-    @apply mb-4 text-base font-bold text-white;
-  }
-
   .footer-title {
     @apply mb-4 text-lg font-bold text-white;
-  }
-
-  .footer-feature {
-    @apply flex items-center gap-3;
-  }
-
-  .footer-feature > div {
-    min-width: 0;
-  }
-
-  .footer-icon {
-    @apply flex size-9 shrink-0 items-center justify-center
-    rounded-lg bg-slate-800 text-blue-400;
   }
 
   .footer-links {
@@ -350,5 +416,10 @@
     .footer-bottom-links {
       @apply justify-center gap-4;
     }
+  }
+
+  .login-input {
+    @apply border border-rent-border rounded-md outline-none transition
+    focus:border-rent-primary focus:ring-1 focus:ring-rent-primary;
   }
 }

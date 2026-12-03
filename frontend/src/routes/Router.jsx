@@ -14,6 +14,8 @@ import NotFound from "../pages/guest/NotFound";
 import PrivateRouter from "./PrivateRouter";
 import PrivateLayout from "../components/layouts/private/PrivateLayout";
 import DashboardAdmin from "../pages/private/DashboardAdmin";
+import ForgotPassword from "../pages/guest/auth/ForgotPassword";
+import Rooms from "../pages/guest/Rooms";
 
 const router = createBrowserRouter([
   {
@@ -24,14 +26,17 @@ const router = createBrowserRouter([
         element: <Home />,
       },
       {
-        path: "/gioi-thieu",
+        path: "/phong-tro",
+        element: <Rooms />,
+      },
+      {
+        path: "/about",
         element: <About />,
       },
       {
-        path: "/lien-he",
+        path: "/contact",
         element: <Contact />,
       },
-
       {
         element: <GuestRouter />,
         children: [
@@ -42,6 +47,10 @@ const router = createBrowserRouter([
           {
             path: "/register",
             element: <Register />,
+          },
+          {
+            path: '/forgot-password',
+            element: <ForgotPassword />
           },
         ],
       },
@@ -56,7 +65,10 @@ const router = createBrowserRouter([
     children: [
       {
         element: <ProtectedLayout />,
-        children: [{}],
+        children: [
+          {
+          }
+        ],
       },
     ],
   },
@@ -75,7 +87,7 @@ const router = createBrowserRouter([
     ],
   },
   {
-    path: "/forbiden",
+    path: "/forbidden",
     element: <Forbidden />,
   },
   {
@@ -84,4 +96,4 @@ const router = createBrowserRouter([
   },
 ]);
 
-export default router;
+export default router

@@ -1,6 +1,5 @@
 
 const Contact = () => {
-  
   const items = [
     {
       title: 'Hỗ trợ tìm phòng',
@@ -36,7 +35,7 @@ const Contact = () => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-16">
+      <section className="mx-auto max-w-7xl px-6 py-16">
         <div className="mb-12 text-center">
           <h2 className="mb-4 text-3xl font-bold text-rent-text">
             Chúng tôi có thể giúp gì cho bạn?
@@ -46,84 +45,48 @@ const Contact = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item, index) => (
-            <div key={index} className="rounded-2xl border border-rent-border bg-rent-surface p-7">
-              <h3 className="mb-4 text-xl font-bold text-rent-primary">{item.title}</h3>
-              <p className="text-sm leading-7 text-rent-text-secondary">{item.description}</p>
+            <div key={index} className={index !== 0 ? "lg:border-l lg:border-rent-border lg:pl-6" : ""}>
+              <h3 className="mb-3 text-lg font-bold text-rent-primary">
+                {item.title}
+              </h3>
+              <p className="text-sm leading-7 text-rent-text-secondary">
+                {item.description}
+              </p>
             </div>
           ))}
         </div>
       </section>
 
       <section className="bg-rent-secondary px-6 py-16">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 md:grid-cols-2">
-          <div>
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
             <h2 className="mb-5 text-3xl font-bold text-rent-text">
               Kết nối với chúng tôi
             </h2>
             <p className="mb-10 leading-8 text-rent-text-secondary">
               Chúng tôi luôn mong muốn mang đến trải nghiệm tốt nhất cho người thuê và chủ nhà. Hãy liên hệ với chúng tôi nếu bạn cần tư vấn, giải đáp thắc mắc hoặc đóng góp ý kiến để hệ thống ngày càng hoàn thiện hơn.
             </p>
-
-            <div className="space-y-7">
-              <div>
-                <h3 className="mb-2 font-bold text-rent-text">Email</h3>
-                <p className="text-rent-text-secondary">support@timphong.vn</p>
-              </div>
-              <div>
-                <h3 className="mb-2 font-bold text-rent-text">Hotline</h3>
-                <p className="text-rent-text-secondary">1900 1234 56</p>
-              </div>
-              <div>
-                <h3 className="mb-2 font-bold text-rent-text">Địa chỉ</h3>
-                <p className="text-rent-text-secondary">Đà Nẵng, Việt Nam</p>
-              </div>
-              <div>
-                <h3 className="mb-2 font-bold text-rent-text">Thời gian hỗ trợ</h3>
-                <p className="text-rent-text-secondary">08:00 - 22:00, tất cả các ngày trong tuần</p>
-              </div>
-            </div>
           </div>
 
-          <div className="rounded-2xl border border-rent-border bg-rent-surface p-8 shadow-sm">
-            <h2 className="mb-2 text-2xl font-bold text-rent-text">Gửi tin nhắn</h2>
-            <p className="mb-8 text-sm leading-6 text-rent-text-secondary">
-              Để lại thông tin bên dưới, chúng tôi sẽ liên hệ với bạn sớm nhất.
-            </p>
-
-            <form className="space-y-5">
-              <div>
-                <label className="mb-2 block text-sm font-semibold text-rent-text">Họ và tên</label>
-                <input type="text" placeholder="Nhập họ và tên của bạn" className="w-full rounded-lg border border-rent-border bg-white px-4 py-3 text-sm text-rent-text outline-none focus:border-rent-primary focus:ring-2 focus:ring-rent-primary-light" />
-              </div>
-
-              <div>
-                <label className="mb-2 block text-sm font-semibold text-rent-text">Email</label>
-                <input type="email" placeholder="example@gmail.com" className="w-full rounded-lg border border-rent-border bg-white px-4 py-3 text-sm text-rent-text outline-none focus:border-rent-primary focus:ring-2 focus:ring-rent-primary-light" />
-              </div>
-
-              <div>
-                <label className="mb-2 block text-sm font-semibold text-rent-text">Chủ đề liên hệ</label>
-                <select className="w-full rounded-lg border border-rent-border bg-white px-4 py-3 text-sm text-rent-text outline-none focus:border-rent-primary">
-                  <option>Hỗ trợ tìm phòng</option>
-                  <option>Hỗ trợ đăng tin</option>
-                  <option>Vấn đề tài khoản</option>
-                  <option>Báo cáo sự cố</option>
-                  <option>Đóng góp ý kiến</option>
-                  <option>Khác</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="mb-2 block text-sm font-semibold text-rent-text">Nội dung</label>
-                <textarea rows="5" placeholder="Nhập nội dung bạn muốn gửi..." className="w-full resize-none rounded-lg border border-rent-border bg-white px-4 py-3 text-sm text-rent-text outline-none focus:border-rent-primary focus:ring-2 focus:ring-rent-primary-light" />
-              </div>
-
-              <button type="submit" className="w-full rounded-lg bg-rent-primary py-3 font-semibold text-white hover:bg-rent-primary-hover">
-                Gửi liên hệ
-              </button>
-            </form>
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <h3 className="mb-2 font-bold text-rent-text">Email</h3>
+              <p className="text-rent-text-secondary">support@timphong.vn</p>
+            </div>
+            <div>
+              <h3 className="mb-2 font-bold text-rent-text">Hotline</h3>
+              <p className="text-rent-text-secondary">1900 1234 56</p>
+            </div>
+            <div>
+              <h3 className="mb-2 font-bold text-rent-text">Địa chỉ</h3>
+              <p className="text-rent-text-secondary">Đà Nẵng, Việt Nam</p>
+            </div>
+            <div>
+              <h3 className="mb-2 font-bold text-rent-text">Thời gian hỗ trợ</h3>
+              <p className="text-rent-text-secondary">08:00 - 22:00, tất cả các ngày trong tuần</p>
+            </div>
           </div>
         </div>
       </section>

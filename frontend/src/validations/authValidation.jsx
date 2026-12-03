@@ -14,5 +14,5 @@ const registerValidation = Yup.object({
 
 export { 
   loginValidation, 
-  registerValidation ,
+  registerValidation,
 };

@@ -10,6 +10,7 @@ import MainContainer from "../../../components/layouts/guest/MainContainer";
 
 const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const navigation = useNavigate();
   const { handleShowToast } = useToast();
   const { setInfo } = useInfo();
@@ -62,15 +63,15 @@ const Login = () => {
 
   return (
     <MainContainer>
-      <div className="flex items-center justify-center bg-rent-surface px-4 py-12">
+      <div className="flex items-center justify-center bg-rent-surface px-4 py-16">
         <form onSubmit={formik.handleSubmit}
           className="w-full max-w-md">
           <div className="mb-8 text-center">
             <h1 className="text-2xl font-bold text-rent-text">
-              Chào mừng trở lại!
+              Đăng Nhập
             </h1>
             <p className="mt-2 text-sm text-rent-text-secondary">
-              Đăng nhập để tiếp tục sử dụng hệ thống Rent
+              Đăng nhập để tiếp tục sử dụng hệ thống
             </p>
           </div>
 
@@ -89,7 +90,7 @@ const Login = () => {
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
               value={formik.values.email}
-              className="w-full rounded-md border border-rent-border bg-transparent px-3 py-2.5 text-sm text-rent-text outline-none transition focus:border-rent-primary focus:ring-1 focus:ring-rent-primary"
+              className="login-input w-full bg-transparent px-3 py-2.5 text-sm text-rent-text"
             />
 
             {formik.errors.email && formik.touched.email && (
@@ -101,7 +102,8 @@ const Login = () => {
 
           <div className="mt-5">
             <div className="mb-2 flex items-center justify-between">
-              <label htmlFor="password"
+              <label
+                htmlFor="password"
                 className="text-sm font-medium text-rent-text">
                 Mật khẩu
               </label>
@@ -113,16 +115,62 @@ const Login = () => {
               </Link>
             </div>
 
-            <input
-              id="password"
-              type="password"
-              name="password"
-              placeholder="Nhập mật khẩu"
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              value={formik.values.password}
-              className="w-full rounded-md border border-rent-border bg-transparent px-3 py-2.5 text-sm text-rent-text outline-none transition focus:border-rent-primary focus:ring-1 focus:ring-rent-primary"
-            />
+            <div className="relative">
+              <input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                name="password"
+                placeholder="Nhập mật khẩu"
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                value={formik.values.password}
+                className="login-input w-full bg-transparent px-3 py-2.5 pr-11 text-sm text-rent-text"
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-rent-text-secondary transition hover:text-rent-text"
+                aria-label={showPassword ? "Ẩn mật khẩu" : "Hiển thị mật khẩu"}
+              >
+                {showPassword ? (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={1.8}
+                    stroke="currentColor"
+                    className="size-5"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M3.98 8.22C2.76 9.6 2 11 2 12s.76 2.4 1.98 3.78C5.84 17.87 8.67 20 12 20c1.61 0 3.13-.54 4.48-1.38M9.88 9.88a3 3 0 0 0 4.24 4.24M6.61 6.61C8.16 5.59 10 5 12 5c3.33 0 6.16 2.13 8.02 4.22C21.24 10.6 22 12 22 12c0 .69-.35 1.55-.98 2.45M3 3l18 18"
+                    />
+                  </svg>
+                ) : (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={1.8}
+                    stroke="currentColor"
+                    className="size-5"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M2.04 12.32a1 1 0 0 1 0-.64C3.42 8.2 7.23 5 12 5s8.58 3.2 9.96 6.68a1 1 0 0 1 0 .64C20.58 15.8 16.77 19 12 19s-8.58-3.2-9.96-6.68Z"
+                    />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                    />
+                  </svg>
+                )}
+              </button>
+            </div>
 
             {formik.errors.password && formik.touched.password && (
               <p className="mt-1 text-xs text-rent-error">

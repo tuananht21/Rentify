@@ -1,8 +1,10 @@
 
-const ProtectedHeader = () => {
+const Header = () => {
   return (
-    <div></div>
+    <header>
+      
+    </header>
   )
 }
 
-export default ProtectedHeader
+export default Header

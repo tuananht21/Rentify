@@ -1,16 +1,17 @@
+
 import { Link } from 'react-router-dom';
 
 const About = () => {
   return (
     <div className="min-h-screen bg-rent-background">
       <section className="bg-rent-primary">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="text-rent-white">
             <span className="text-sm font-semibold uppercase tracking-wider text-white/80">
               Giới thiệu về RENT
             </span>
 
-            <h1 className="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl">
+            <h1 className="mt-4 text-4xl font-extrabold leading-tight sm:text-4xl">
               Tìm nơi ở phù hợp, bắt đầu cuộc sống mới.
             </h1>
 
@@ -19,46 +20,27 @@ const About = () => {
               giúp việc tìm kiếm phòng trọ và ký túc xá trở nên dễ dàng,
               nhanh chóng và thuận tiện hơn.
             </p>
-
-            <Link to="/phong-tro"
-              className="mt-8 inline-flex rounded-lg bg-white px-6 py-3 text-sm font-bold text-rent-primary transition hover:bg-gray-100">
-              Khám phá ngay
-            </Link>
           </div>
-
-          <img
-            src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1000"
-            alt="Không gian nhà ở"
-            className="h-[300px] w-full rounded-2xl object-cover shadow-xl sm:h-[380px]"
-          />
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div>
-            <h2 className="text-3xl font-extrabold text-rent-text">
-              Về chúng tôi
-            </h2>
+        <div>
+          <h2 className="text-3xl font-extrabold text-rent-text">
+            Về chúng tôi
+          </h2>
 
-            <p className="mt-5 leading-8 text-rent-text-secondary">
-              RENT được xây dựng nhằm giải quyết những khó khăn trong quá trình
-              tìm kiếm và cho thuê chỗ ở. Nền tảng cung cấp thông tin phòng trọ,
-              ký túc xá giúp người thuê dễ dàng tìm kiếm và lựa chọn nơi ở
-              phù hợp với nhu cầu.
-            </p>
+          <p className="mt-5 leading-8 text-rent-text-secondary">
+            RENT được xây dựng nhằm giải quyết những khó khăn trong quá trình
+            tìm kiếm và cho thuê chỗ ở. Nền tảng cung cấp thông tin phòng trọ,
+            ký túc xá giúp người thuê dễ dàng tìm kiếm và lựa chọn nơi ở
+            phù hợp với nhu cầu.
+          </p>
 
-            <p className="mt-4 leading-8 text-rent-text-secondary">
-              Đồng thời, RENT hỗ trợ chủ trọ đăng tải thông tin cho thuê
-              và kết nối với người có nhu cầu một cách thuận tiện.
-            </p>
-          </div>
-
-          <img
-            src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"
-            alt="Không gian phòng trọ"
-            className="h-[300px] w-full rounded-2xl object-cover"
-          />
+          <p className="mt-4 leading-8 text-rent-text-secondary">
+            Đồng thời, RENT hỗ trợ chủ trọ đăng tải thông tin cho thuê
+            và kết nối với người có nhu cầu một cách thuận tiện.
+          </p>
         </div>
       </section>
 
@@ -87,7 +69,7 @@ const About = () => {
         </p>
 
         <Link to="/phong-tro"
-          className="mt-7 inline-flex rounded-lg bg-white px-6 py-3 text-sm font-bold text-rent-primary transition hover:bg-gray-100">
+          className="mt-7 inline-flex rounded-xs bg-white px-6 py-3 text-sm font-bold text-rent-primary transition hover:bg-gray-100">
           Tìm phòng ngay
         </Link>
       </section>

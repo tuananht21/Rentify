@@ -42,10 +42,20 @@ const refreshTokenApi = (refreshToken = "") => {
   return instance.post(URL_API, data);
 };
 
+const forgotPasswordApi = (email = "") => {
+  const URL_API = "auth/forgot-password";
+  const data = {
+    email,
+  };
+
+  return instance.post(URL_API, data);
+};
+
 export {
   registerApi,
   loginApi,
   authUserApi,
   logoutApi,
   refreshTokenApi,
+  forgotPasswordApi,
 };
