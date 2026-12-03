@@ -1,5 +1,5 @@
 import { createContext, useEffect, useState } from 'react';
-import { authUserAPI } from '../apis/clients/authApi';
+import { authUserApi } from '../apis/clients/authApi';
 import Loading from '../components/common/Loading';
 import Cookies from 'js-cookie';
 
@@ -19,7 +19,7 @@ const InfoProvider = ({ children }) => {
 
     const handleGetInfo = async () => {
       try {
-        const res = await authUserAPI();
+        const res = await authUserApi();
         if (res.success) {
           setInfo(res.data);
         } else {

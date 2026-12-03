@@ -1,12 +1,12 @@
 
 import { Outlet } from 'react-router-dom'
-import ProtectedHeader from './ProtectedHeader';
+import Header from './Header';
 
 const ProtectedLayout = () => {
   return (
     <>
       <div>
-        <ProtectedHeader />
+        <Header />
       </div>
       <Outlet />
     </>

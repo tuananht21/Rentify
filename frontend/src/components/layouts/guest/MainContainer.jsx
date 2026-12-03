@@ -1,8 +1,7 @@
 
 const MainContainer = ({ children }) => {
   return (
-     <main className='w-full h-full'
-    >
+    <main className='w-full'>
       {children}
     </main>
   )
