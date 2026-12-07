@@ -13,7 +13,11 @@ const ProtectedRouter = ({ allowedRoles = [] }) => {
     }
   }, [info?._id, navigate])
 
-  if (info?._id && allowedRoles.length > 0 && !allowedRoles.includes(info.role)) {
+  if (!info?._id) {
+    return null
+  }
+
+  if (allowedRoles.length > 0 && !allowedRoles.includes(info.role)) {
     return <Forbidden />
   }
 

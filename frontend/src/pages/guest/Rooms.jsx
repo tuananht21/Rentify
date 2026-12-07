@@ -1,7 +1,7 @@
 import { useState } from "react";
-import RoomFilterToolbar from "../../components/rooms/RoomFilterToolbar";
-import RoomGridFrame from "../../components/rooms/RoomGridFrame";
-import RoomMapPanel from "../../components/rooms/RoomMapPanel";
+import RoomFilterToolbar from "../../components/layouts/guest/RoomFilterToolbar";
+import RoomGridFrame from "../../components/layouts/guest/RoomGridFrame";
+import RoomMapPanel from "../../components/layouts/guest/RoomMapPanel";
 
 const INITIAL_FILTERS = {
   district: "",

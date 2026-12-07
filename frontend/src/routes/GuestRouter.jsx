@@ -8,9 +8,9 @@ const GuestRouter = () => {
 
   useEffect(() => {
     if (info?._id) {
-      navigate('/')
+      navigate(info?.role === 'admin' ? '/admin/dashboard' : '/')
     }
-  }, [info?._id, navigate])
+  }, [info?._id, info?.role, navigate])
 
   return <Outlet />
 }
