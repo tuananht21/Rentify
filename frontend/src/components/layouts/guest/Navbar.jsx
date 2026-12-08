@@ -27,37 +27,39 @@ const Navbar = () => {
           </svg>
         </button>
 
-        <Link to="/" className="flex shrink-0 items-center gap-2" onClick={closeMenu}>
-          <Logo />
-          <div className="flex flex-col justify-center">
-            <span className="text-lg font-extrabold leading-tight tracking-tight text-rent-primary lg:text-xl">
-              RentHouse
-            </span>
-            <span className="text-[9px] font-medium leading-tight text-rent-text-secondary lg:text-[10px]">
-              Find Your Perfect Home
-            </span>
-          </div>
-        </Link>
+        <div className="flex items-center gap-10 lg:gap-12">
+          <Link to="/" className="flex shrink-0 items-center gap-2" onClick={closeMenu}>
+            <Logo />
+            <div className="flex flex-col justify-center">
+              <span className="text-lg font-extrabold leading-tight tracking-tight text-rent-primary lg:text-xl">
+                RentHouse
+              </span>
+              <span className="text-[9px] font-medium leading-tight text-rent-text-secondary lg:text-[10px]">
+                Find Your Perfect Home
+              </span>
+            </div>
+          </Link>
 
-        <div className="navbar-links hidden md:flex">
-          <Link to="/" className="navbar-link">Trang chủ</Link>
-          <Link to="/about" className="navbar-link">Giới thiệu</Link>
+          <div className="navbar-links hidden md:flex">
+            <Link to="/" className="navbar-link">Trang chủ</Link>
+            <Link to="/about" className="navbar-link">Giới thiệu</Link>
 
-          <div className="navbar-dropdown">
-            <button type="button" className="navbar-dropdown-button">
-              Loại hình cho thuê
-              <svg xmlns="http://www.w3.org/2000/svg" className="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
-            <div className="navbar-dropdown-menu">
-              <div className="navbar-dropdown-content">
-                <Link to="/phong-tro" className="navbar-dropdown-item">Phòng trọ</Link>
-                <Link to="/ky-tuc-xa" className="navbar-dropdown-item">Ký túc xá</Link>
+            <div className="navbar-dropdown">
+              <button type="button" className="navbar-dropdown-button">
+                Loại hình cho thuê
+                <svg xmlns="http://www.w3.org/2000/svg" className="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div className="navbar-dropdown-menu">
+                <div className="navbar-dropdown-content">
+                  <Link to="/phong-tro" className="navbar-dropdown-item">Phòng trọ</Link>
+                  <Link to="/ky-tuc-xa" className="navbar-dropdown-item">Ký túc xá</Link>
+                </div>
               </div>
             </div>
+            <Link to="/contact" className="navbar-link">Liên hệ</Link>
           </div>
-          <Link to="/contact" className="navbar-link">Liên hệ</Link>
         </div>
 
         <div className="hidden items-center gap-2 md:flex">
@@ -68,12 +70,7 @@ const Navbar = () => {
             </>
           ) : (
             isLandlord && (
-              <Link to="/landlord/rooms/create" className="navbar-post">
-                <svg xmlns="http://www.w3.org/2000/svg" className="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                  <path d="M12 5v14M5 12h14" />
-                </svg>
-                Đăng tin
-              </Link>
+              <Link to="/landlord/rooms/create" className="navbar-post">Đăng tin</Link>
             )
           )}
         </div>

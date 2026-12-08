@@ -43,7 +43,9 @@ const Login = () => {
 
           setInfo(data.user);
 
-          if (data.user.role) {
+          if (data.user.role === "admin") {
+            navigation("/admin/dashboard");
+          } else if (data.user.role) {
             navigation("/");
           }
 
