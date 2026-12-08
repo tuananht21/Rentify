@@ -68,7 +68,7 @@ const About = () => {
           Khám phá phòng trọ và ký túc xá ngay hôm nay.
         </p>
 
-        <Link to="/phong-tro"
+        <Link to="/rooms"
           className="mt-7 inline-flex rounded-xs bg-white px-6 py-3 text-sm font-bold text-rent-primary transition hover:bg-gray-100">
           Tìm phòng ngay
         </Link>

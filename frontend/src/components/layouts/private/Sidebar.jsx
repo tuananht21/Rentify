@@ -1,17 +1,18 @@
-import { Layout, Menu } from "antd";
+import { Layout, Menu, Button } from "antd";
 import {
   DashboardOutlined,
   UserOutlined,
   AppstoreOutlined,
   HomeOutlined,
   FlagOutlined,
+  LeftOutlined,
+  RightOutlined,
 } from "@ant-design/icons";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import Logo from "../../common/Logo";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const { Sider } = Layout;
 
-const Sidebar = ({ collapsed }) => {
+const Sidebar = ({ collapsed, onToggle }) => {
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -49,26 +50,31 @@ const Sidebar = ({ collapsed }) => {
       collapsed={collapsed}
       trigger={null}
       width={240}
+      collapsedWidth={76}
       theme="light"
       style={{
         background: "#ffffff",
         borderRight: "1px solid #e2e8f0",
+        position: "relative",
       }}
     >
-      <div className="flex h-16 items-center justify-center border-b border-rent-border px-4">
-        <Link to="/admin/dashboard" className="flex items-center gap-2 overflow-hidden">
-          <Logo />
-          {!collapsed && (
-            <div className="flex flex-col justify-center">
-              <span className="text-lg font-extrabold leading-tight tracking-tight text-rent-primary">
-                RentHouse
-              </span>
-              <span className="text-[10px] font-medium leading-tight text-rent-text-secondary">
-                Admin Panel
-              </span>
-            </div>
-          )}
-        </Link>
+      <div className="flex items-center justify-between px-5 pt-5 pb-3">
+        {!collapsed && (
+          <span className="text-lg font-bold text-rent-text">Dashboard</span>
+        )}
+        <Button
+          size="small"
+          shape="circle"
+          icon={collapsed ? <RightOutlined /> : <LeftOutlined />}
+          onClick={onToggle}
+          aria-label="Thu gọn hoặc mở rộng menu"
+          style={{
+            borderColor: "#e2e8f0",
+            color: "#64748b",
+            marginLeft: collapsed ? "auto" : undefined,
+            marginRight: collapsed ? "auto" : undefined,
+          }}
+        />
       </div>
 
       <Menu
@@ -77,7 +83,7 @@ const Sidebar = ({ collapsed }) => {
         selectedKeys={[location.pathname]}
         items={menuItems}
         onClick={({ key }) => navigate(key)}
-        style={{ borderInlineEnd: 0, paddingTop: 8 }}
+        style={{ borderInlineEnd: 0, paddingTop: 4 }}
       />
     </Sider>
   );

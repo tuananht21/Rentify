@@ -1,25 +1,43 @@
-import { Layout, Button, Space, Avatar, Typography } from "antd";
+import { Layout, Avatar, Dropdown, Space } from "antd";
 import {
-  MenuFoldOutlined,
-  MenuUnfoldOutlined,
-  UserOutlined,
+  DownOutlined,
   HomeOutlined,
   LogoutOutlined,
 } from "@ant-design/icons";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useInfo } from "../../../hooks/useInfo";
 
 const { Header: AntHeader } = Layout;
-const { Text } = Typography;
 
-const Header = ({ collapsed, onToggle }) => {
+const Header = () => {
   const { info } = useInfo();
+  const navigate = useNavigate();
+
+  const initial = info?.userName?.trim()?.charAt(0)?.toUpperCase() || "A";
+
+  const dropdownItems = [
+    {
+      key: "/",
+      icon: <HomeOutlined />,
+      label: "Về trang chủ",
+    },
+    {
+      type: "divider",
+    },
+    {
+      key: "/logout",
+      icon: <LogoutOutlined />,
+      label: "Đăng xuất",
+      danger: true,
+    },
+  ];
 
   return (
     <AntHeader
       style={{
         background: "#ffffff",
         padding: "0 24px",
+        height: 64,
         borderBottom: "1px solid #e2e8f0",
         display: "flex",
         alignItems: "center",
@@ -29,39 +47,40 @@ const Header = ({ collapsed, onToggle }) => {
         zIndex: 40,
       }}
     >
-      <Space>
-        <Button
-          type="text"
-          icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-          onClick={onToggle}
-          aria-label="Thu gọn hoặc mở rộng menu"
-        />
-        <Text strong className="hidden sm:inline" style={{ color: "#172b4d" }}>
-          Quản trị hệ thống
-        </Text>
-      </Space>
+      <Link to="/admin/dashboard" className="shrink-0">
+        <span className="text-xl font-extrabold tracking-tight text-rent-primary">
+          RENT HOUSE
+        </span>
+      </Link>
 
-      <Space size="middle">
-        <Link to="/">
-          <Button type="text" icon={<HomeOutlined />}>
-            Trang chủ
-          </Button>
-        </Link>
-        <Space>
-          <Avatar
-            size="small"
-            icon={<UserOutlined />}
-            src={info?.avatar}
-            style={{ backgroundColor: "#0045a8" }}
-          />
-          <Text className="hidden sm:inline" style={{ color: "#172b4d" }}>
-            {info?.userName || "Admin"}
-          </Text>
-        </Space>
-        <Link to="/logout">
-          <Button icon={<LogoutOutlined />}>Đăng xuất</Button>
-        </Link>
-      </Space>
+      <Dropdown
+        menu={{
+          items: dropdownItems,
+          onClick: ({ key }) => navigate(key),
+        }}
+        trigger={["click"]}
+        placement="bottomRight"
+      >
+        <button
+          type="button"
+          className="flex cursor-pointer items-center gap-2 border-0 bg-transparent p-0"
+        >
+          <Space size={6}>
+            <Avatar
+              size={34}
+              src={info?.avatar}
+              style={{
+                backgroundColor: "#0045a8",
+                color: "#ffffff",
+                fontWeight: 600,
+              }}
+            >
+              {initial}
+            </Avatar>
+            <DownOutlined style={{ fontSize: 11, color: "#64748b" }} />
+          </Space>
+        </button>
+      </Dropdown>
     </AntHeader>
   );
 };

@@ -14,10 +14,10 @@ import NotFound from "../pages/guest/NotFound";
 import PrivateRouter from "./PrivateRouter";
 import PrivateLayout from "../components/layouts/private/PrivateLayout";
 import DashboardAdmin from "../pages/private/DashboardAdmin";
-import UsersAdmin from "../pages/private/UsersAdmin";
-import CategoriesAdmin from "../pages/private/CategoriesAdmin";
-import RoomsAdmin from "../pages/private/RoomsAdmin";
-import ReportsAdmin from "../pages/private/ReportsAdmin";
+import Users from "../pages/private/Users";
+import Categories from "../pages/private/Categories";
+import AdminRooms from "../pages/private/Rooms";
+import Reports from "../pages/private/Reports";
 import ForgotPassword from "../pages/guest/auth/ForgotPassword";
 import Rooms from "../pages/guest/Rooms";
 import Profile from "../pages/protected/Profile";
@@ -37,7 +37,7 @@ const router = createBrowserRouter([
         element: <Home />,
       },
       {
-        path: "/phong-tro",
+        path: "/rooms",
         element: <Rooms />,
       },
       {
@@ -121,19 +121,19 @@ const router = createBrowserRouter([
           },
           {
             path: "/admin/users",
-            element: <UsersAdmin />,
+            element: <Users />,
           },
           {
             path: "/admin/categories",
-            element: <CategoriesAdmin />,
+            element: <Categories />,
           },
           {
             path: "/admin/rooms",
-            element: <RoomsAdmin />,
+            element: <AdminRooms />,
           },
           {
             path: "/admin/reports",
-            element: <ReportsAdmin />,
+            element: <Reports />,
           },
         ],
       },
@@ -149,4 +149,4 @@ const router = createBrowserRouter([
   },
 ]);
 
-export default router
+export default router;

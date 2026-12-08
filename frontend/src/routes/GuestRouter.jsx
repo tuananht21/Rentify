@@ -8,7 +8,11 @@ const GuestRouter = () => {
 
   useEffect(() => {
     if (info?._id) {
-      navigate(info?.role === 'admin' ? '/admin/dashboard' : '/')
+      if (info?.role === 'admin') {
+        navigate('/admin/dashboard')
+      } else {
+        navigate('/')
+      }
     }
   }, [info?._id, info?.role, navigate])
 
