@@ -20,18 +20,13 @@ const Logout = () => {
         const res = await logoutApi();
         handleShowToast(res?.message || "Đăng xuất thành công", "success");
       } catch (error) {
-        handleShowToast(
-          error.response?.data?.message ||
-            error.message ||
-            "Đăng xuất thất bại",
-          "error",
-        );
+        handleShowToast(error.response?.data?.message ||error.message ||"Đăng xuất thất bại","error",);
       } finally {
         Cookies.remove("accessToken");
         Cookies.remove("refreshToken");
         Cookies.remove("user");
         setInfo({});
-        navigate("/login");
+        navigate("/");
       }
     };
 

@@ -17,13 +17,13 @@ const roomsMigration = {
 
   categoryId: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: "Category",
+    ref: "categories",
     required: [true, "Category is required"],
   },
 
   ownerId: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: "User",
+    ref: "users",
     required: [true, "Room owner is required"],
   },
 

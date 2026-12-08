@@ -12,6 +12,7 @@ const PrivateLayout = () => {
 
   return (
     <ConfigProvider
+      wave={{ disabled: true }}
       theme={{
         token: {
           colorPrimary: "#0045a8",
@@ -24,20 +25,25 @@ const PrivateLayout = () => {
           colorBorder: "#e2e8f0",
           colorBgLayout: "#f7f8fa",
           fontFamily: '"Roboto", sans-serif',
-          borderRadius: 6,
+          borderRadius: 10,
         },
         components: {
           Menu: {
-            itemSelectedBg: "#eaf2ff",
-            itemSelectedColor: "#0045a8",
+            itemSelectedBg: "#0045a8",
+            itemSelectedColor: "#ffffff",
+            itemHoverBg: "#eaf2ff",
+            itemHoverColor: "#0045a8",
+            itemBorderRadius: 10,
+            itemMarginInline: 12,
+            itemHeight: 44,
           },
         },
       }}
     >
       <Layout style={{ minHeight: "100vh", background: "#f7f8fa" }}>
-        <Sidebar collapsed={collapsed} />
+        <Header />
         <Layout style={{ background: "#f7f8fa" }}>
-          <Header
+          <Sidebar
             collapsed={collapsed}
             onToggle={() => setCollapsed((prev) => !prev)}
           />

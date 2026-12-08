@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { useInfo } from '../../../hooks/useInfo';
-import Logo from '../../common/Logo';
 
 const Navbar = () => {
   const { info } = useInfo();
@@ -13,31 +12,11 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        <button
-          type="button"
-          className="navbar-mobile-toggle md:hidden"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label="Menu" aria-expanded={isMenuOpen}>
-          <svg xmlns="http://www.w3.org/2000/svg" className="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            {isMenuOpen ? (
-              <path d="M18 6 6 18M6 6l12 12" />
-            ) : (
-              <path d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
-        </button>
-
         <div className="flex items-center gap-10 lg:gap-12">
-          <Link to="/" className="flex shrink-0 items-center gap-2" onClick={closeMenu}>
-            <Logo />
-            <div className="flex flex-col justify-center">
-              <span className="text-lg font-extrabold leading-tight tracking-tight text-rent-primary lg:text-xl">
-                RentHouse
-              </span>
-              <span className="text-[9px] font-medium leading-tight text-rent-text-secondary lg:text-[10px]">
-                Find Your Perfect Home
-              </span>
-            </div>
+          <Link to="/" className="shrink-0" onClick={closeMenu}>
+            <span className="text-xl font-extrabold tracking-tight text-rent-primary lg:text-2xl">
+              RENT HOUSE
+            </span>
           </Link>
 
           <div className="navbar-links hidden md:flex">
@@ -53,7 +32,7 @@ const Navbar = () => {
               </button>
               <div className="navbar-dropdown-menu">
                 <div className="navbar-dropdown-content">
-                  <Link to="/phong-tro" className="navbar-dropdown-item">Phòng trọ</Link>
+                  <Link to="/rooms" className="navbar-dropdown-item">Phòng trọ</Link>
                   <Link to="/ky-tuc-xa" className="navbar-dropdown-item">Ký túc xá</Link>
                 </div>
               </div>
@@ -69,33 +48,110 @@ const Navbar = () => {
               <Link to="/register" className="navbar-register">Đăng ký</Link>
             </>
           ) : (
-            isLandlord && (
-              <Link to="/landlord/rooms/create" className="navbar-post">Đăng tin</Link>
-            )
+            <div className="navbar-dropdown">
+              <Link
+                to={info?.role === "admin" ? "/admin/dashboard" : "/profile"}
+                className="flex items-center gap-2.5 text-sm font-medium text-rent-text hover:text-rent-primary"
+              >
+                <span>Xin chào, {info?.userName || "bạn"}</span>
+                {info?.avatar ? (
+                  <img
+                    src={info.avatar}
+                    alt={info?.userName || "Avatar"}
+                    className="size-9 rounded-full object-cover border border-rent-border"
+                  />
+                ) : (
+                  <span className="flex size-9 items-center justify-center rounded-full bg-gray-400 text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-5">
+                      <path fillRule="evenodd" d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z" clipRule="evenodd" />
+                    </svg>
+                  </span>
+                )}
+              </Link>
+              <div className="navbar-dropdown-menu right-0 left-auto">
+                <div className="navbar-dropdown-content">
+                  {info?.role === "admin" ? (
+                    <Link to="/admin/dashboard" className="navbar-dropdown-item">Quản trị hệ thống</Link>
+                  ) : (
+                    <Link to="/profile" className="navbar-dropdown-item">Hồ sơ cá nhân</Link>
+                  )}
+                  {isLandlord && (
+                    <>
+                      <Link to="/landlord/rooms" className="navbar-dropdown-item">Phòng của tôi</Link>
+                      <Link to="/landlord/bookings" className="navbar-dropdown-item">Duyệt lịch hẹn</Link>
+                      <Link to="/landlord/rooms/create" className="navbar-dropdown-item">Đăng tin</Link>
+                    </>
+                  )}
+                  <Link to="/logout" className="navbar-dropdown-item">Đăng xuất</Link>
+                </div>
+              </div>
+            </div>
           )}
         </div>
 
-        {isMenuOpen && (
-          <div className="navbar-mobile-menu md:hidden">
-            <Link to="/" onClick={closeMenu}>Trang chủ</Link>
-            <Link to="/about" onClick={closeMenu}>Giới thiệu</Link>
-            <Link to="/phong-tro" onClick={closeMenu}>Phòng trọ</Link>
-            <Link to="/ky-tuc-xa" onClick={closeMenu}>Ký túc xá</Link>
-            <Link to="/contact" onClick={closeMenu}>Liên hệ</Link>
+        <button
+          type="button"
+          className="navbar-mobile-toggle md:hidden"
+          onClick={() => setIsMenuOpen(true)}
+          aria-label="Menu"
+          aria-expanded={isMenuOpen}
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" className="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
 
-            {!isLoggedIn ? (
-              <div className="navbar-mobile-actions">
-                <Link to="/login" className="navbar-login" onClick={closeMenu}>Đăng nhập</Link>
-                <Link to="/register" className="navbar-register" onClick={closeMenu}>Đăng ký</Link>
+        {isMenuOpen && (
+          <>
+            <div
+              className="fixed inset-0 z-50 bg-black/20 md:hidden"
+              onClick={closeMenu}
+            />
+            <div className="navbar-mobile-menu md:hidden">
+              <button
+                type="button"
+                className="navbar-mobile-close"
+                onClick={closeMenu}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+                <span>Menu</span>
+              </button>
+
+              <div className="navbar-mobile-links">
+                <Link to="/" onClick={closeMenu}>Trang chủ</Link>
+                <Link to="/about" onClick={closeMenu}>Giới thiệu</Link>
+                <Link to="/rooms" onClick={closeMenu}>Phòng trọ</Link>
+                <Link to="/ky-tuc-xa" onClick={closeMenu}>Ký túc xá</Link>
+                <Link to="/contact" onClick={closeMenu}>Liên hệ</Link>
+
+                {!isLoggedIn ? (
+                  <>
+                    <Link to="/login" onClick={closeMenu}>Đăng nhập</Link>
+                    <Link to="/register" onClick={closeMenu}>Đăng ký</Link>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      to={info?.role === "admin" ? "/admin/dashboard" : "/profile"}
+                      onClick={closeMenu}
+                    >
+                      {info?.role === "admin" ? "Quản trị hệ thống" : "Hồ sơ cá nhân"}
+                    </Link>
+                    {isLandlord && (
+                      <>
+                        <Link to="/landlord/rooms" onClick={closeMenu}>Phòng của tôi</Link>
+                        <Link to="/landlord/bookings" onClick={closeMenu}>Lịch hẹn của tôi</Link>
+                        <Link to="/landlord/rooms/create" onClick={closeMenu}>Đăng tin cho thuê</Link>
+                      </>
+                    )}
+                    <Link to="/logout" onClick={closeMenu}>Đăng xuất</Link>
+                  </>
+                )}
               </div>
-            ) : (
-              isLandlord && (
-                <Link to="/landlord/rooms/create" className="navbar-post" onClick={closeMenu}>
-                  Đăng tin
-                </Link>
-              )
-            )}
-          </div>
+            </div>
+          </>
         )}
       </div>
     </nav>
