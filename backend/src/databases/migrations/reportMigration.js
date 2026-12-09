@@ -21,7 +21,6 @@ const reportMigration = {
 
   description: {
     type: String,
-    trim: true,
     default: "",
     max: [1000, "Description cannot exceed 1000 characters"],
   },

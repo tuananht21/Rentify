@@ -10,14 +10,12 @@ const notificationMigration = {
   title: {
     type: String,
     required: [true, "Notification title is required"],
-    trim: true,
     max: [100, "Title cannot exceed 100 characters"],
   },
 
   content: {
     type: String,
     required: [true, "Notification content is required"],
-    trim: true,
     maxlength: [500, "Content cannot exceed 500 characters"],
   },
 
