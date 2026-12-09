@@ -32,14 +32,6 @@ export const createBookingService = async (renterId, data) => {
   const [hours, minutes] = bookingTime.split(":").map(Number);
   date.setHours(hours, minutes, 0, 0);
 
-  if (date <= new Date()) {
-    throw new ApiError(400, "Thời gian đặt lịch phải ở tương lai");
-  }
-
-  if (note && note.length > 500) {
-    throw new ApiError(400, "Ghi chú không được vượt quá 500 ký tự");
-  }
-
   const existingBooking = await bookingModel.findOne({
     renterId,
     roomId,
