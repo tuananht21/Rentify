@@ -37,7 +37,6 @@ const bookingMigration = {
 
   note: {
     type: String,
-    trim: true,
     default: "",
     max: [500, "Note cannot exceed 500 characters"],
   },
