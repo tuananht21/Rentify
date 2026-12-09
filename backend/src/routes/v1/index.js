@@ -4,6 +4,7 @@ import categoryRouter from "./categoryRouter.js";
 import roomRouter from "./roomRouter.js";
 import bookingRouter from "./bookingRouter.js";
 import chatRouter from "./chatRouter.js";
+import messageRouter from "./messageRouter.js";
 
 const router = express.Router();
 
@@ -12,6 +13,7 @@ router.use("/categories", categoryRouter);
 router.use("/rooms", roomRouter);
 router.use("/bookings", bookingRouter);
 router.use("/chats", chatRouter);
+router.use("/messages", messageRouter);
 
 const APIs_V1 = router;
 export default APIs_V1;

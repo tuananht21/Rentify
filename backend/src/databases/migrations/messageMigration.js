@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 
 const messageMigration = {
+
   chatId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "chats",
@@ -25,6 +26,16 @@ const messageMigration = {
   },
 
   isRead: {
+    type: Boolean,
+    default: false,
+  },
+
+  isEdited: {
+    type: Boolean,
+    default: false,
+  },
+
+  isRecalled: {
     type: Boolean,
     default: false,
   },
