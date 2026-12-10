@@ -7,6 +7,7 @@ import chatRouter from "./chatRouter.js";
 import messageRouter from "./messageRouter.js";
 import notificationRouter from "./notificationRouter.js";
 import favoriteRouter from "./favoriteRouter.js";
+import reviewRouter from "./reviewRouter.js";
 
 const router = express.Router();
 
@@ -18,6 +19,7 @@ router.use("/chats", chatRouter);
 router.use("/messages", messageRouter);
 router.use("/notifications", notificationRouter);
 router.use("/favorite", favoriteRouter);
+router.use("/reviews", reviewRouter);
 
 const APIs_V1 = router;
 export default APIs_V1;
