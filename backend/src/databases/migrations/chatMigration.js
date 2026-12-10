@@ -16,8 +16,9 @@ const chatMigration = {
   ],
 
   lastMessage: {
-    type: String,
-    default: "",
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "messages",
+    default: null,
   },
 
   lastMessageAt: {

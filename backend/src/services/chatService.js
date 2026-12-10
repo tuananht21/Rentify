@@ -39,6 +39,7 @@ export const getMyChatsService = async (userId) => {
   })
     .populate("members", "userName email")
     .populate("roomId")
+    .populate("lastMessage")
     .sort({
       lastMessageAt: -1,
       updatedAt: -1,
@@ -49,7 +50,7 @@ export const getMyChatsService = async (userId) => {
 
 export const getChatDetailService = async (userId, chatId) => {
   if (!mongoose.Types.ObjectId.isValid(chatId)) {
-    throw new Error("Invalid chat ID");
+    throw new Error("ID cuộc hội thoại không hợp lệ");
   }
 
   const chat = await chatModel.findOne({
@@ -57,10 +58,11 @@ export const getChatDetailService = async (userId, chatId) => {
     members: userId,
   })
     .populate("members", "userName email")
-    .populate("roomId");
+    .populate("roomId")
+    .populate("lastMessage");
 
   if (!chat) {
-    throw new Error("Chat not found");
+    throw new Error("Không tìm thấy cuộc hội thoại");
   }
 
   return chat;

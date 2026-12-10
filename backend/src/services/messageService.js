@@ -5,20 +5,26 @@ export const sendMessageService = async (chatId, userId, data) => {
   const chat = await chatModel.findById(chatId);
 
   if (!chat) throw new Error("Không tìm thấy cuộc hội thoại");
-  if (!chat.userIds.some((id) => id.toString() === userId.toString())) {
+  if (!chat.members.some((id) => id.toString() === userId.toString())) {
     throw new Error("Bạn không phải thành viên của cuộc hội thoại");
   }
 
-  const content = data.content?.trim() || "";
+  const content = data.content || "";
   const images = data.images || [];
 
   if (!content && !images.length) {
     throw new Error("Nội dung hoặc hình ảnh tin nhắn không được để trống");
   }
 
-  const message = await messageModel.create({ chatId, userId, content, images });
+  const message = await messageModel.create({
+    chatId,
+    userId,
+    content,
+    images,
+  });
 
   chat.lastMessage = message._id;
+  chat.lastMessageAt = message.createdAt;
   await chat.save();
 
   return message;
@@ -28,7 +34,7 @@ export const getMessagesService = async (chatId, userId, query) => {
   const chat = await chatModel.findById(chatId);
 
   if (!chat) throw new Error("Không tìm thấy cuộc hội thoại");
-  if (!chat.userIds.some((id) => id.toString() === userId.toString())) {
+  if (!chat.members.some((id) => id.toString() === userId.toString())) {
     throw new Error("Bạn không phải thành viên của cuộc hội thoại");
   }
 
@@ -46,7 +52,12 @@ export const getMessagesService = async (chatId, userId, query) => {
 
   return {
     messages: messages.reverse(),
-    pagination: { total, page, limit, totalPages: Math.ceil(total / limit) },
+    pagination: {
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+    },
   };
 };
 
@@ -58,7 +69,7 @@ export const markMessageAsReadService = async (messageId, userId) => {
   const chat = await chatModel.findById(message.chatId);
 
   if (!chat) throw new Error("Không tìm thấy cuộc hội thoại");
-  if (!chat.userIds.some((id) => id.toString() === userId.toString())) {
+  if (!chat.members.some((id) => id.toString() === userId.toString())) {
     throw new Error("Bạn không phải thành viên của cuộc hội thoại");
   }
 
@@ -74,7 +85,7 @@ export const markAllMessagesAsReadService = async (chatId, userId) => {
   const chat = await chatModel.findById(chatId);
 
   if (!chat) throw new Error("Không tìm thấy cuộc hội thoại");
-  if (!chat.userIds.some((id) => id.toString() === userId.toString())) {
+  if (!chat.members.some((id) => id.toString() === userId.toString())) {
     throw new Error("Bạn không phải thành viên của cuộc hội thoại");
   }
 
@@ -94,9 +105,9 @@ export const editMessageService = async (messageId, userId, content) => {
   }
 
   if (message.isRecalled) throw new Error("Không thể chỉnh sửa tin nhắn đã thu hồi");
-  if (!content?.trim()) throw new Error("Nội dung tin nhắn không được để trống");
+  if (!content) throw new Error("Nội dung tin nhắn không được để trống");
 
-  message.content = content.trim();
+  message.content = content;
   message.isEdited = true;
 
   await message.save();
