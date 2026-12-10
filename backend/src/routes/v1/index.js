@@ -8,6 +8,7 @@ import messageRouter from "./messageRouter.js";
 import notificationRouter from "./notificationRouter.js";
 import favoriteRouter from "./favoriteRouter.js";
 import reviewRouter from "./reviewRouter.js";
+import reportRouter from "./reportRouter.js";
 
 const router = express.Router();
 
@@ -20,6 +21,7 @@ router.use("/messages", messageRouter);
 router.use("/notifications", notificationRouter);
 router.use("/favorite", favoriteRouter);
 router.use("/reviews", reviewRouter);
+router.use("/report", reportRouter);
 
 const APIs_V1 = router;
 export default APIs_V1;
