@@ -1,6 +1,6 @@
 import express from "express";
 import authMiddleware from "../../middlewares/authMiddleware.js";
-import uploadImage from "../../middlewares/uploadImage.js";
+import uploadImage from "../../middlewares/uploadImageMiddleware.js";
 import { updateProfileValidation } from "../../validations/userValidation.js";
 import { updateProfileController } from "../../controllers/userController.js";
 

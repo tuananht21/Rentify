@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import reportModel from "../models/reportModel.js";
 import roomModel from "../models/roomModel.js";
 import ApiError from "../utils/ApiError.js";
@@ -6,43 +7,57 @@ export const createReportService = async (userId, data) => {
   const { roomId, reason, description } = data;
 
   if (roomId) {
+    if (!mongoose.Types.ObjectId.isValid(roomId)) {
+      throw new ApiError(400, "Room ID không hợp lệ.");
+    }
+
     const room = await roomModel.findById(roomId);
 
     if (!room) {
-      throw new ApiError(404, "Room not found.");
+      throw new ApiError(404, "Không tìm thấy phòng.");
     }
   }
 
-  const report = new reportModel({
+  return await reportModel.create({
     userId,
     roomId: roomId || null,
     reason,
     description,
   });
-
-  return await report.save();
 };
 
 export const getMyReportsService = async (userId) => {
-  return await reportModel.find({ userId }).populate("roomId").sort({ createdAt: -1 });
+  return await reportModel.find({ userId })
+    .populate("roomId")
+    .sort({ createdAt: -1 });
 };
 
 export const getReportDetailService = async (reportId, userId) => {
-  const report = await reportModel.findOne({ _id: reportId, userId })
-    .populate("roomId");
+  if (!mongoose.Types.ObjectId.isValid(reportId)) {
+    throw new ApiError(400, "Report ID không hợp lệ.");
+  }
+
+  const report = await reportModel.findOne({
+    _id: reportId,
+    userId,
+  }).populate("roomId");
 
   if (!report) {
-    throw new ApiError(404, "Report not found.");
+    throw new ApiError(404, "Không tìm thấy báo cáo.");
   }
 
   return report;
 };
 
 export const updateReportStatusService = async (reportId, status) => {
+  if (!mongoose.Types.ObjectId.isValid(reportId)) {
+    throw new ApiError(400, "Report ID không hợp lệ.");
+  }
+
   const report = await reportModel.findById(reportId);
 
   if (!report) {
-    throw new ApiError(404, "Report not found.");
+    throw new ApiError(404, "Không tìm thấy báo cáo.");
   }
 
   report.status = status;
@@ -51,17 +66,19 @@ export const updateReportStatusService = async (reportId, status) => {
 };
 
 export const deleteReportService = async (reportId, userId) => {
-  const report = await reportModel.findOne({ _id: reportId, userId });
+  if (!mongoose.Types.ObjectId.isValid(reportId)) {
+    throw new ApiError(400, "Report ID không hợp lệ.");
+  }
+
+  const report = await reportModel.findOneAndDelete({
+    _id: reportId,
+    userId,
+    status: "pending",
+  });
 
   if (!report) {
-    throw new ApiError(404, "Report not found.");
+    throw new ApiError(404,"Không tìm thấy báo cáo hoặc báo cáo không còn ở trạng thái chờ xử lý.");
   }
-
-  if (report.status !== "pending") {
-    throw new ApiError(400, "Only pending reports can be deleted.");
-  }
-
-  await reportModel.findByIdAndDelete(reportId);
 
   return report;
 };

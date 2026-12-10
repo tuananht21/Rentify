@@ -6,10 +6,14 @@ import connect from './configs/mongodb.js';
 import APIs_V1 from './routes/v1/index.js';
 import errorHandlingMiddleware from './middlewares/errorHandlingMiddleware.js';
 
+import http from "http";
+import { setupSocket } from './configs/socket.js';
 
 const app = express();
 const port = env.PORT;
+const server = http.createServer(app);
 
+setupSocket(server);
 
 // cors
 app.use(cors({
@@ -33,6 +37,6 @@ app.use('/api/v1', APIs_V1);
 
 app.use(errorHandlingMiddleware);
 
-app.listen(port, () => {
+server.listen(port, () => {
   console.log(`App listening on http://localhost:${port}`);
 });

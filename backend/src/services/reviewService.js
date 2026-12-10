@@ -17,6 +17,10 @@ export const createReviewService = async (userId, data) => {
     throw new ApiError(404, "Không tìm thấy phòng.");
   }
 
+  if (room.ownerId?.toString() === userId.toString()) {
+    throw new ApiError(403, "Bạn không thể đánh giá phòng của chính mình.");
+  }
+
   const booking = await bookingModel.findOne({
     renterId: userId,
     roomId,
@@ -36,14 +40,20 @@ export const createReviewService = async (userId, data) => {
     throw new ApiError(409, "Bạn đã đánh giá phòng này.");
   }
 
-  const review = await reviewModel.create({
-    userId,
-    roomId,
-    rating,
-    comment,
-  });
+  try {
+    return await reviewModel.create({
+      userId,
+      roomId,
+      rating,
+      comment,
+    });
+  } catch (error) {
+    if (error.code === 11000) {
+      throw new ApiError(409, "Bạn đã đánh giá phòng này.");
+    }
 
-  return review;
+    throw error;
+  }
 };
 
 export const getRoomReviewsService = async (roomId) => {
@@ -57,19 +67,15 @@ export const getRoomReviewsService = async (roomId) => {
     throw new ApiError(404, "Không tìm thấy phòng.");
   }
 
-  const reviews = await reviewModel.find({ roomId })
+  return await reviewModel.find({ roomId })
     .populate("userId", "userName")
     .sort({ createdAt: -1 });
-
-  return reviews;
 };
 
 export const getMyReviewsService = async (userId) => {
-  const reviews = await reviewModel.find({ userId })
+  return await reviewModel.find({ userId })
     .populate("roomId")
     .sort({ createdAt: -1 });
-
-  return reviews;
 };
 
 export const updateReviewService = async (reviewId, userId, data) => {
