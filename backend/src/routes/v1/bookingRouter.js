@@ -12,6 +12,7 @@ import {
 } from "../../controllers/bookingController.js";
 
 import authMiddleware from "../../middlewares/authMiddleware.js";
+import landlordMiddleware from "../../middlewares/landlordMiddleware.js";
 import {
   createBookingValidation,
   getBookingsValidation,
@@ -33,18 +34,18 @@ bookingRouter.route("/:id/cancel")
   .patch(authMiddleware, bookingIdValidation, cancelBookingController);
 
 bookingRouter.route("/landlord/me")
-  .get(authMiddleware, getBookingsValidation, getLandlordBookingsController);
+  .get(authMiddleware, landlordMiddleware, getBookingsValidation, getLandlordBookingsController);
 
 bookingRouter.route("/landlord/:id")
-  .get(authMiddleware, bookingIdValidation, getLandlordBookingDetailController);
+  .get(authMiddleware, landlordMiddleware, bookingIdValidation, getLandlordBookingDetailController);
 
 bookingRouter.route("/landlord/:id/confirm")
-  .patch(authMiddleware, bookingIdValidation, confirmBookingController);
+  .patch(authMiddleware, landlordMiddleware, bookingIdValidation, confirmBookingController);
 
 bookingRouter.route("/landlord/:id/reject")
-  .patch(authMiddleware, bookingIdValidation, rejectBookingController);
+  .patch(authMiddleware, landlordMiddleware, bookingIdValidation, rejectBookingController);
 
 bookingRouter.route("/landlord/:id/complete")
-  .patch(authMiddleware, bookingIdValidation, completeBookingController);
+  .patch(authMiddleware, landlordMiddleware, bookingIdValidation, completeBookingController);
 
 export default bookingRouter;
